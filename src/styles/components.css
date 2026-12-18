@@ -1,0 +1,1178 @@
+@layer components {
+  /* ================================================================
+     CRYSTAL FACET BUTTONS (Unclipped Focus Ring + Dual-Layer Facets)
+     ================================================================ */
+  .crystal-btn {
+    --btn-bg: var(--bg-surface-solid);
+    --btn-bg-hover: color-mix(in oklab, var(--bg-surface-solid) 82%, var(--accent-ice));
+    --btn-border: var(--border-crystal-strong);
+    --btn-fg: var(--text-primary);
+    --btn-sheen: var(--specular-top);
+    --btn-cut: var(--facet-sm);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.55rem 1.2rem;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--btn-fg);
+    cursor: pointer;
+    isolation: isolate;
+    user-select: none;
+    transition:
+      transform var(--duration-fast) var(--ease-crystal),
+      filter var(--duration-fast) var(--ease-crystal);
+  }
+
+  /* Outer chamfered crystal border */
+  .crystal-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--btn-border);
+    clip-path: polygon(
+      var(--btn-cut) 0,
+      calc(100% - var(--btn-cut)) 0,
+      100% var(--btn-cut),
+      100% calc(100% - var(--btn-cut)),
+      calc(100% - var(--btn-cut)) 100%,
+      var(--btn-cut) 100%,
+      0 calc(100% - var(--btn-cut)),
+      0 var(--btn-cut)
+    );
+    transition: background-color var(--duration-fast) var(--ease-crystal);
+  }
+
+  /* Inner faceted quartz fill + top refraction sheen */
+  .crystal-btn::after {
+    content: '';
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, var(--btn-sheen) 0%, transparent 22%),
+      var(--btn-bg);
+    clip-path: polygon(
+      calc(var(--btn-cut) - 1px) 0,
+      calc(100% - var(--btn-cut) + 1px) 0,
+      100% calc(var(--btn-cut) - 1px),
+      100% calc(100% - var(--btn-cut) + 1px),
+      calc(100% - var(--btn-cut) + 1px) 100%,
+      calc(var(--btn-cut) - 1px) 100%,
+      0 calc(100% - var(--btn-cut) + 1px),
+      0 calc(var(--btn-cut) - 1px)
+    );
+    transition: background var(--duration-fast) var(--ease-crystal);
+  }
+
+  .crystal-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 6px 14px var(--crystal-glow));
+  }
+
+  .crystal-btn:hover:not(:disabled)::after {
+    background:
+      linear-gradient(180deg, var(--btn-sheen) 0%, transparent 22%),
+      var(--btn-bg-hover);
+  }
+
+  .crystal-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.975);
+  }
+
+  .crystal-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .crystal-btn--sm {
+    min-height: 2rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    --btn-cut: 5px;
+  }
+
+  .crystal-btn--lg {
+    min-height: 3rem;
+    padding: 0.75rem 1.6rem;
+    font-size: 0.96rem;
+    --btn-cut: 9px;
+  }
+
+  .crystal-btn--solar {
+    --btn-bg: var(--accent-solar);
+    --btn-bg-hover: var(--accent-solar-strong);
+    --btn-border: color-mix(in oklab, var(--accent-solar-strong) 85%, white);
+    --btn-fg: var(--text-on-solar);
+    --btn-sheen: color-mix(in oklab, white 10%, transparent);
+  }
+
+  .crystal-btn--solar:hover:not(:disabled) {
+    filter: drop-shadow(0 8px 18px var(--solar-glow));
+  }
+
+  .crystal-btn--crystal {
+    --btn-bg: var(--bg-surface-solid);
+    --btn-bg-hover: color-mix(in oklab, var(--bg-surface-solid) 76%, var(--accent-ice));
+    --btn-border: var(--border-crystal-strong);
+    --btn-fg: var(--text-primary);
+  }
+
+  .crystal-btn--obsidian {
+    --btn-bg: var(--bg-obsidian);
+    --btn-bg-hover: color-mix(in oklab, var(--bg-obsidian) 80%, var(--accent-ice));
+    --btn-border: color-mix(in oklab, var(--p-obsidian-400) 55%, transparent);
+    --btn-fg: var(--p-ice-100);
+    --btn-sheen: color-mix(in oklab, white 18%, transparent);
+  }
+
+  .crystal-btn--phantom {
+    --btn-bg: color-mix(in oklab, var(--accent-rao) 22%, var(--bg-elevated));
+    --btn-bg-hover: color-mix(in oklab, var(--accent-rao) 34%, var(--bg-elevated));
+    --btn-border: color-mix(in oklab, var(--accent-rao) 78%, transparent);
+    --btn-fg: var(--text-primary);
+  }
+
+  .crystal-btn--ghost {
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-secondary);
+  }
+
+  .crystal-btn--ghost::before,
+  .crystal-btn--ghost::after {
+    display: none;
+  }
+
+  .crystal-btn--ghost:hover:not(:disabled) {
+    border-color: var(--border-crystal-strong);
+    background: color-mix(in oklab, var(--accent-ice) 12%, transparent);
+    color: var(--text-primary);
+  }
+
+  .crystal-btn__spinner {
+    width: 0.9em;
+    height: 0.9em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: solitude-spin 700ms linear infinite;
+  }
+
+  /* ================================================================
+     CRYSTAL MONOLITH CARDS
+     ================================================================ */
+  .crystal-card {
+    --card-bg: var(--bg-surface);
+    --card-border: var(--border-crystal);
+    --card-cut: var(--facet-md);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-5);
+    isolation: isolate;
+  }
+
+  .crystal-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+      145deg,
+      var(--border-crystal-strong) 0%,
+      var(--card-border) 48%,
+      var(--border-subtle) 100%
+    );
+    clip-path: polygon(
+      var(--card-cut) 0,
+      100% 0,
+      100% calc(100% - var(--card-cut)),
+      calc(100% - var(--card-cut)) 100%,
+      0 100%,
+      0 var(--card-cut)
+    );
+  }
+
+  .crystal-card::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, var(--specular-top) 0%, transparent 12%),
+      repeating-linear-gradient(
+        132deg,
+        transparent 0 22px,
+        var(--crystal-vein) 22px 23px
+      ),
+      var(--card-bg);
+    backdrop-filter: blur(12px);
+    clip-path: polygon(
+      calc(var(--card-cut) - 0.5px) 0,
+      100% 0,
+      100% calc(100% - var(--card-cut) + 0.5px),
+      calc(100% - var(--card-cut) + 0.5px) 100%,
+      0 100%,
+      0 calc(var(--card-cut) - 0.5px)
+    );
+  }
+
+  .crystal-card--sunstone {
+    --card-border: var(--border-solar);
+  }
+
+  .crystal-card--sunstone::before {
+    background: linear-gradient(
+      145deg,
+      var(--accent-solar) 0%,
+      var(--border-solar) 50%,
+      var(--border-crystal) 100%
+    );
+  }
+
+  .crystal-card--obsidian {
+    color-scheme: dark;
+    --card-bg: var(--bg-obsidian);
+    --card-border: color-mix(in oklab, var(--p-obsidian-400) 45%, transparent);
+    --bg-elevated: var(--p-obsidian-900);
+    --bg-recessed: var(--p-obsidian-950);
+    --text-primary: var(--p-ice-100);
+    --text-secondary: var(--p-obsidian-200);
+    --text-muted: var(--p-obsidian-400);
+    --accent-ice: var(--p-cyan-400);
+    --accent-ice-strong: var(--p-cyan-300);
+    --border-subtle: color-mix(in oklab, var(--p-ice-300) 20%, transparent);
+    --specular-top: color-mix(in oklab, white 10%, transparent);
+    --crystal-vein: color-mix(in oklab, var(--p-cyan-300) 7%, transparent);
+    color: var(--p-ice-100);
+  }
+
+  .crystal-card--recessed {
+    --card-bg: var(--bg-recessed);
+    --card-border: var(--border-recessed);
+    --card-cut: var(--facet-sm);
+  }
+
+  .crystal-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    padding-block-end: var(--space-3);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .crystal-card__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+
+  .crystal-card__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent-ice);
+  }
+
+  .crystal-card__title {
+    font-size: 1.08rem;
+  }
+
+  .crystal-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .crystal-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  /* ================================================================
+     STATUS BADGES & INLINE ALERTS (Icon + Text Always Paired)
+     ================================================================ */
+  .crystal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.65rem;
+    border: 1px solid var(--badge-border, var(--border-crystal));
+    background: var(--badge-bg, color-mix(in oklab, var(--accent-ice) 12%, var(--bg-elevated)));
+    color: var(--badge-fg, var(--text-primary));
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: start;
+  }
+
+  .crystal-badge--arctic {
+    --badge-border: color-mix(in oklab, var(--accent-ice) 58%, transparent);
+    --badge-bg: color-mix(in oklab, var(--accent-ice) 14%, var(--bg-elevated));
+  }
+
+  .crystal-badge--solar {
+    --badge-border: color-mix(in oklab, var(--accent-solar) 62%, transparent);
+    --badge-bg: color-mix(in oklab, var(--accent-solar) 18%, var(--bg-elevated));
+  }
+
+  .crystal-badge--biosphere {
+    --badge-border: color-mix(in oklab, var(--accent-biosphere) 62%, transparent);
+    --badge-bg: color-mix(in oklab, var(--accent-biosphere) 16%, var(--bg-elevated));
+  }
+
+  .crystal-badge--rao {
+    --badge-border: color-mix(in oklab, var(--accent-rao) 65%, transparent);
+    --badge-bg: color-mix(in oklab, var(--accent-rao) 18%, var(--bg-elevated));
+  }
+
+  .crystal-badge--phantom {
+    --badge-border: color-mix(in oklab, var(--accent-phantom) 62%, transparent);
+    --badge-bg: color-mix(in oklab, var(--accent-phantom) 18%, var(--bg-elevated));
+  }
+
+  .crystal-badge--neutral {
+    --badge-border: var(--border-subtle);
+    --badge-bg: var(--bg-recessed);
+    --badge-fg: var(--text-secondary);
+  }
+
+  .crystal-alert {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--alert-border, var(--border-crystal));
+    border-inline-start: 4px solid var(--alert-accent, var(--accent-ice));
+    background: var(--alert-bg, color-mix(in oklab, var(--accent-ice) 10%, var(--bg-elevated)));
+  }
+
+  .crystal-alert--optimal {
+    --alert-accent: var(--accent-biosphere);
+    --alert-border: color-mix(in oklab, var(--accent-biosphere) 50%, transparent);
+    --alert-bg: color-mix(in oklab, var(--accent-biosphere) 10%, var(--bg-elevated));
+  }
+
+  .crystal-alert--warning {
+    --alert-accent: var(--accent-solar);
+    --alert-border: color-mix(in oklab, var(--accent-solar) 55%, transparent);
+    --alert-bg: color-mix(in oklab, var(--accent-solar) 12%, var(--bg-elevated));
+  }
+
+  .crystal-alert--critical {
+    --alert-accent: var(--accent-rao);
+    --alert-border: color-mix(in oklab, var(--accent-rao) 60%, transparent);
+    --alert-bg: color-mix(in oklab, var(--accent-rao) 14%, var(--bg-elevated));
+  }
+
+  .crystal-alert__icon {
+    color: var(--alert-accent, var(--accent-ice));
+    margin-block-start: 0.1rem;
+  }
+
+  .crystal-alert__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+  }
+
+  .crystal-alert__desc {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin-block-start: 0.15rem;
+  }
+
+  /* ================================================================
+     FORM INPUTS & RECESSED CRYSTAL WELLS
+     ================================================================ */
+  .crystal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+
+  .crystal-field__label {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--text-primary);
+  }
+
+  .crystal-input,
+  .crystal-textarea,
+  .crystal-select {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    background: var(--bg-recessed);
+    border: 1px solid var(--border-recessed);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition:
+      border-color var(--duration-fast) var(--ease-crystal),
+      box-shadow var(--duration-fast) var(--ease-crystal);
+  }
+
+  .crystal-input:hover:not(:disabled),
+  .crystal-textarea:hover:not(:disabled),
+  .crystal-select:hover:not(:disabled) {
+    border-color: var(--border-crystal-strong);
+  }
+
+  .crystal-input[aria-invalid='true'],
+  .crystal-textarea[aria-invalid='true'],
+  .crystal-select[aria-invalid='true'] {
+    border-color: var(--accent-rao);
+  }
+
+  .crystal-field__hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .crystal-field__error {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-rao);
+  }
+
+  /* ================================================================
+     SWITCHES, CHECKBOXES, RADIOS, SLIDERS
+     ================================================================ */
+  .crystal-switch-row,
+  .crystal-check-row,
+  .crystal-radio-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.2rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .crystal-switch__control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 3.35rem;
+    height: 1.55rem;
+    flex-shrink: 0;
+  }
+
+  .crystal-switch-input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .crystal-switch-input:disabled {
+    cursor: not-allowed;
+  }
+
+  .crystal-switch__control:has(.crystal-switch-input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .crystal-switch__track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding-inline: 0.25rem;
+    isolation: isolate;
+    transition: filter var(--duration-fast) var(--ease-crystal);
+  }
+
+  /* Outer chamfered crystal channel border */
+  .crystal-switch__track::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--border-crystal-strong);
+    clip-path: polygon(
+      6px 0,
+      calc(100% - 6px) 0,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      0 calc(100% - 6px),
+      0 6px
+    );
+    transition: background-color var(--duration-fast) var(--ease-crystal);
+  }
+
+  /* Recessed crystal groove + centerline energy conduit */
+  .crystal-switch__track::after {
+    content: '';
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    background:
+      linear-gradient(
+        180deg,
+        transparent calc(50% - 1px),
+        color-mix(in oklab, var(--border-crystal) 70%, transparent) calc(50% - 1px),
+        color-mix(in oklab, var(--border-crystal) 70%, transparent) calc(50% + 1px),
+        transparent calc(50% + 1px)
+      ),
+      linear-gradient(180deg, var(--specular-top) 0%, transparent 45%),
+      var(--bg-recessed);
+    clip-path: polygon(
+      5px 0,
+      calc(100% - 5px) 0,
+      100% 5px,
+      100% calc(100% - 5px),
+      calc(100% - 5px) 100%,
+      5px 100%,
+      0 calc(100% - 5px),
+      0 5px
+    );
+    transition: background var(--duration-fast) var(--ease-crystal);
+  }
+
+  .crystal-switch__thumb {
+    width: 1.1rem;
+    height: 1.1rem;
+    background: linear-gradient(
+      155deg,
+      color-mix(in oklab, var(--text-secondary) 75%, white) 0%,
+      var(--text-muted) 55%,
+      var(--bg-surface-solid) 100%
+    );
+    clip-path: polygon(50% 0%, 96% 26%, 96% 74%, 50% 100%, 4% 74%, 4% 26%);
+    transition:
+      transform var(--duration-fast) var(--ease-crystal),
+      background var(--duration-fast) var(--ease-crystal),
+      filter var(--duration-fast) var(--ease-crystal);
+  }
+
+  .crystal-switch__control:hover:has(.crystal-switch-input:not(:disabled)) .crystal-switch__thumb {
+    transform: scale(1.06);
+  }
+
+  .crystal-switch-input:checked + .crystal-switch__track {
+    filter: drop-shadow(0 0 8px var(--crystal-glow));
+  }
+
+  .crystal-switch-input:checked + .crystal-switch__track::before {
+    background: var(--accent-ice);
+  }
+
+  .crystal-switch-input:checked + .crystal-switch__track::after {
+    background:
+      linear-gradient(
+        180deg,
+        transparent calc(50% - 1.5px),
+        color-mix(in oklab, var(--accent-ice) 75%, white) calc(50% - 1.5px),
+        color-mix(in oklab, var(--accent-ice) 75%, white) calc(50% + 1.5px),
+        transparent calc(50% + 1.5px)
+      ),
+      linear-gradient(180deg, var(--specular-top) 0%, transparent 45%),
+      color-mix(in oklab, var(--accent-ice) 20%, var(--bg-elevated));
+  }
+
+  .crystal-switch-input:checked + .crystal-switch__track .crystal-switch__thumb {
+    transform: translateX(1.75rem);
+    background: linear-gradient(
+      155deg,
+      #ffffff 0%,
+      var(--accent-ice-strong) 45%,
+      var(--accent-ice) 100%
+    );
+    filter: drop-shadow(0 0 6px var(--accent-ice));
+  }
+
+  .crystal-switch__control:hover:has(.crystal-switch-input:checked:not(:disabled)) .crystal-switch__thumb {
+    transform: translateX(1.75rem) scale(1.06);
+  }
+
+  .crystal-switch-input:disabled + .crystal-switch__track {
+    opacity: 0.5;
+  }
+
+  .crystal-checkbox-input,
+  .crystal-radio-input {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--bg-recessed);
+    border: 1.5px solid var(--border-crystal-strong);
+    cursor: pointer;
+  }
+
+  .crystal-radio-input {
+    transform: rotate(45deg) scale(0.84);
+  }
+
+  .crystal-checkbox-input:checked {
+    background: var(--accent-ice);
+    border-color: var(--accent-ice-strong);
+  }
+
+  .crystal-checkbox-input:checked::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.35rem;
+    border-inline-start: 2px solid var(--text-on-accent);
+    border-block-end: 2px solid var(--text-on-accent);
+    transform: rotate(-45deg) translateY(-1px);
+  }
+
+  .crystal-radio-input:checked {
+    border-color: var(--accent-solar);
+    background: color-mix(in oklab, var(--accent-solar) 20%, var(--bg-recessed));
+  }
+
+  .crystal-radio-input:checked::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--accent-solar);
+  }
+
+  .crystal-fieldset {
+    border: 1px solid var(--border-subtle);
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .crystal-fieldset legend {
+    padding-inline: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .crystal-slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+
+  .crystal-slider-input {
+    --slider-pct: 50%;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 1.85rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .crystal-slider-input::-webkit-slider-runnable-track {
+    height: 8px;
+    border: 1px solid var(--border-crystal-strong);
+    background:
+      linear-gradient(
+        90deg,
+        var(--accent-ice) 0%,
+        var(--accent-solar) var(--slider-pct),
+        transparent var(--slider-pct)
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 18px,
+        color-mix(in oklab, var(--border-crystal) 55%, transparent) 18px 19px
+      ),
+      var(--bg-recessed);
+  }
+
+  .crystal-slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 22px;
+    margin-top: -8px;
+    background: linear-gradient(
+      155deg,
+      #ffffff 0%,
+      var(--accent-solar-strong) 38%,
+      var(--accent-solar) 100%
+    );
+    clip-path: polygon(50% 0%, 100% 24%, 100% 76%, 50% 100%, 0% 76%, 0% 24%);
+    filter: drop-shadow(0 0 6px var(--solar-glow));
+    transition: transform var(--duration-fast) var(--ease-crystal);
+  }
+
+  .crystal-slider-input:hover::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+
+  .crystal-slider-input:active::-webkit-slider-thumb {
+    transform: scale(0.96);
+  }
+
+  .crystal-slider-input::-moz-range-track {
+    height: 8px;
+    border: 1px solid var(--border-crystal-strong);
+    background:
+      linear-gradient(
+        90deg,
+        var(--accent-ice) 0%,
+        var(--accent-solar) var(--slider-pct),
+        transparent var(--slider-pct)
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 18px,
+        color-mix(in oklab, var(--border-crystal) 55%, transparent) 18px 19px
+      ),
+      var(--bg-recessed);
+  }
+
+  .crystal-slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 22px;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(
+      155deg,
+      #ffffff 0%,
+      var(--accent-solar-strong) 38%,
+      var(--accent-solar) 100%
+    );
+    clip-path: polygon(50% 0%, 100% 24%, 100% 76%, 50% 100%, 0% 76%, 0% 24%);
+    filter: drop-shadow(0 0 6px var(--solar-glow));
+    transition: transform var(--duration-fast) var(--ease-crystal);
+  }
+
+  .crystal-slider-input:hover::-moz-range-thumb {
+    transform: scale(1.12);
+  }
+
+  /* ================================================================
+     TABS (Roving Tabindex Crystal Header)
+     ================================================================ */
+  .crystal-tabs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    border-block-end: 1px solid var(--border-crystal);
+    padding-block-end: 0.35rem;
+  }
+
+  .crystal-tabs__tab {
+    position: relative;
+    padding: 0.5rem 0.95rem;
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-crystal),
+      background-color var(--duration-fast) var(--ease-crystal),
+      border-color var(--duration-fast) var(--ease-crystal);
+  }
+
+  .crystal-tabs__tab:hover {
+    color: var(--text-primary);
+    background: color-mix(in oklab, var(--accent-ice) 10%, transparent);
+  }
+
+  .crystal-tabs__tab[aria-selected='true'] {
+    color: var(--text-primary);
+    background: color-mix(in oklab, var(--accent-ice) 16%, var(--bg-elevated));
+    border-color: var(--border-crystal-strong);
+  }
+
+  .crystal-tabs__tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -0.42rem;
+    height: 3px;
+    background: var(--accent-solar);
+  }
+
+  .crystal-tabs__panel {
+    padding-block-start: var(--space-4);
+  }
+
+  /* ================================================================
+     PROGRESS BAR & RADIAL TELEMETRY GAUGE
+     ================================================================ */
+  .crystal-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .crystal-progress__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+  }
+
+  .crystal-progress__track {
+    position: relative;
+    height: 0.72rem;
+    background: var(--bg-recessed);
+    border: 1px solid var(--border-recessed);
+    overflow: hidden;
+  }
+
+  .crystal-progress__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-ice), var(--accent-solar));
+    transition: width var(--duration-med) var(--ease-crystal);
+  }
+
+  .crystal-progress__fill--biosphere {
+    background: linear-gradient(90deg, var(--accent-ice), var(--accent-biosphere));
+  }
+
+  .crystal-progress__fill--rao {
+    background: linear-gradient(90deg, var(--accent-solar), var(--accent-rao));
+  }
+
+  .crystal-gauge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .crystal-gauge__svg {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* ================================================================
+     ACCESSIBLE DATA TABLE
+     ================================================================ */
+  .crystal-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-crystal);
+    background: var(--bg-recessed);
+  }
+
+  .crystal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: 0.875rem;
+  }
+
+  .crystal-table caption {
+    padding: 0.75rem 1rem;
+    text-align: start;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    border-block-end: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+  }
+
+  .crystal-table th,
+  .crystal-table td {
+    padding: 0.65rem 1rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .crystal-table th {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: color-mix(in oklab, var(--bg-elevated) 80%, transparent);
+  }
+
+  .crystal-table__sort-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    width: 100%;
+    min-height: 2rem;
+    padding: 0.25rem 0.35rem;
+    margin: -0.25rem -0.35rem;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  .crystal-table tbody tr:hover {
+    background: color-mix(in oklab, var(--accent-ice) 8%, transparent);
+  }
+
+  /* ================================================================
+     NATIVE MODAL DIALOG (Modern Web Guidance Compliant)
+     ================================================================ */
+  dialog.crystal-dialog {
+    margin: auto;
+    max-width: min(36rem, calc(100vw - 2rem));
+    width: 100%;
+    padding: 0;
+    border: 1.5px solid var(--border-crystal-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-monolith);
+  }
+
+  dialog.crystal-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.crystal-dialog::backdrop {
+    background: rgb(3 9 18 / 0.72);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  dialog.crystal-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .crystal-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-block-end: 1px solid var(--border-crystal);
+    background: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--accent-ice) 12%, var(--bg-elevated)),
+      var(--bg-elevated)
+    );
+  }
+
+  .crystal-dialog__title {
+    font-size: 1.2rem;
+  }
+
+  .crystal-dialog__body {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .crystal-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  /* ================================================================
+     NATIVE ANCHORED POPOVER (Auto + Position-Area Progressive)
+     ================================================================ */
+  .crystal-popover[popover] {
+    margin: auto;
+    padding: var(--space-4);
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 2rem));
+    border: 1.5px solid var(--border-crystal-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-monolith);
+  }
+
+  .crystal-popover[popover]:is(:popover-open, .\:popover-open) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  @supports (position-area: block-end) {
+    .crystal-popover[popover] {
+      inset: auto;
+      margin: 0.45rem 0 0 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    }
+  }
+
+  /* ================================================================
+     NATIVE MANUAL-POPOVER TOAST STACK
+     ================================================================ */
+  .crystal-toast-region {
+    position: fixed;
+    inset-block-end: 1.25rem;
+    inset-inline-end: 1.25rem;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .crystal-toast[popover='manual'] {
+    position: fixed;
+    inset: auto;
+    inset-inline-end: 1.25rem;
+    margin: 0;
+    width: min(24rem, calc(100vw - 2.5rem));
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid var(--border-crystal-strong);
+    border-inline-start: 4px solid var(--toast-accent, var(--accent-ice));
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-monolith);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out,
+      display 180ms ease-out,
+      overlay 180ms ease-out;
+    transition-behavior: allow-discrete;
+  }
+
+  .crystal-toast[popover='manual']:is(:popover-open, .\:popover-open) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--space-3);
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    .crystal-toast[popover='manual']:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .crystal-toast--solar {
+    --toast-accent: var(--accent-solar);
+  }
+
+  .crystal-toast--biosphere {
+    --toast-accent: var(--accent-biosphere);
+  }
+
+  .crystal-toast--rao {
+    --toast-accent: var(--accent-rao);
+  }
+
+  @media (pointer: coarse) {
+    .crystal-btn,
+    .crystal-btn--sm,
+    .crystal-tabs__tab,
+    .crystal-table__sort-btn,
+    .crystal-switch-row,
+    .crystal-check-row,
+    .crystal-radio-row {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .crystal-btn::before,
+    .crystal-btn::after,
+    .crystal-card::before,
+    .crystal-card::after,
+    .crystal-switch__track::before,
+    .crystal-switch__track::after {
+      clip-path: none;
+      background: Canvas;
+    }
+
+    .crystal-btn,
+    .crystal-card,
+    .crystal-switch__track {
+      border: 2px solid ButtonText;
+    }
+
+    .crystal-btn--ghost {
+      background: Canvas;
+      color: ButtonText;
+    }
+
+    .crystal-btn--ghost:hover:not(:disabled) {
+      border-color: Highlight;
+      background: Canvas;
+      color: ButtonText;
+    }
+
+    .crystal-switch__thumb {
+      clip-path: none;
+      background: ButtonText;
+      border: 1px solid Canvas;
+    }
+
+    .crystal-switch-input:checked + .crystal-switch__track {
+      border-color: Highlight;
+    }
+
+    .crystal-switch-input:checked + .crystal-switch__track .crystal-switch__thumb {
+      background: Highlight;
+    }
+
+    .crystal-slider-input::-webkit-slider-runnable-track,
+    .crystal-slider-input::-moz-range-track {
+      background: Canvas;
+      border: 1px solid ButtonText;
+    }
+
+    .crystal-slider-input::-webkit-slider-thumb,
+    .crystal-slider-input::-moz-range-thumb {
+      clip-path: none;
+      background: Highlight;
+      border: 1px solid ButtonText;
+    }
+
+    .crystal-progress__fill {
+      background: Highlight;
+    }
+  }
+
+  @keyframes solitude-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

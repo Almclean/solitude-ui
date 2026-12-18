@@ -1,0 +1,35 @@
+{
+  "name": "solitude-ui",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "A Superman Fortress of Solitude design system & interactive widget library inspired by 1978 Donner, Man of Steel, All-Star Superman, and Superman (2025).",
+  "keywords": [
+    "design-system",
+    "superman",
+    "fortress-of-solitude",
+    "react",
+    "typescript",
+    "css",
+    "accessibility",
+    "ui-components"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}
