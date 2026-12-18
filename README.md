@@ -7,6 +7,7 @@
 [![Zero UI Deps](https://img.shields.io/badge/UI%20Dependencies-Zero-f5c249?style=flat-square)](./package.json)
 [![Accessibility](https://img.shields.io/badge/WCAG%202.1%20AA-Verified-34d399?style=flat-square)](#-accessibility--modern-web-standards)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7dd8ff?style=flat-square)](./LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Al-f5c249?style=flat-square&logo=buymeacoffee&logoColor=040b14)](https://buymeacoffee.com/alistaim)
 
 **Solitude UI** is a React + TypeScript + modern CSS design system and interactive command-deck showcase modeled after **Superman's Fortress of Solitude** across nearly 50 years of films and comics — from Richard Donner's 1978 ice-crystal cathedral and Zack Snyder's *Man of Steel* ferrofluid bio-tech to *All-Star Superman*'s cosmic museum and James Gunn's 2025 solar-healing crystal spires.
 
@@ -141,6 +142,16 @@ Build and typecheck:
 npm run typecheck
 npm run build
 ```
+
+---
+
+## ☕ Support
+
+If you enjoy **Solitude UI** and want to support Alistair McLean's work:
+
+<a href="https://buymeacoffee.com/alistaim" target="_blank" rel="noopener noreferrer">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee — Support Alistair McLean" height="48" />
+</a>
 
 ---
 

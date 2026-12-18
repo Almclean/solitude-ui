@@ -15,6 +15,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    box-sizing: border-box;
     min-height: 2.5rem;
     padding: 0.55rem 1.2rem;
     font-family: var(--font-display);
@@ -22,6 +23,7 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--btn-fg);
+    text-decoration: none;
     cursor: pointer;
     isolation: isolate;
     user-select: none;
